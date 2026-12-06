@@ -18,8 +18,6 @@
         body {
             background-color: #ffffff;
             color: #333;
-            margin: 0;        /* <--- เช็กให้แน่ใจว่าเป็น 0 */
-            padding: 0;
         }
 
         /* --- 1. Header & Navigation --- */
@@ -98,7 +96,6 @@
             max-width: 1200px;
             margin: 40px auto;
             padding: 0 20px;
-            gap: 30px;
         }
 
         /* --- Product Grid Layout --- */
@@ -209,7 +206,7 @@
             color: #e62429;
         }
 
-       .btn-detail {
+        .btn-detail {
             background-color: #0b4f6c;
             color: #ffffff;
             padding: 8px 15px;
@@ -225,128 +222,49 @@
         }
 
         /* --- Footer --- */
-         footer {
-    background-color: #333;
-    color: #ffffff;
-    min-height: 120px;
-    text-align: center;
-    padding: 50px 60px; /* <-- ปรับตัวแรกจาก 30px เป็น 60px หรือ 70px */
-    margin-top: 80px;
-    font-size: 0.9rem;
-        }
-        /* --- เพิ่ม CSS ของ FAQ ต่อท้ายตรงนี้ --- */
-        .faq-container {
-            max-width: 800px;
-            margin: 0 auto 60px auto;
-        }
-
-        .faq-title {
-            text-align: center;
-            font-size: 2rem;
-            color: #0b4f6c;
-            margin-bottom: 80px;
-            font-weight: 600;
-        }
-
-        .faq-item {
-            background-color: #ffffff;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            border: 1px solid #e9ecef;
-        }
-
-        .faq-question {
-            width: 100%;
-            background: none;
-            border: none;
-            text-align: left;
-            padding: 20px;
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: #212529;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background-color 0.2s ease;
-        }
-
-        .faq-question:hover {
-            background-color: #f1f5f9;
-        }
-
-        .faq-icon {
-            font-size: 1.5rem;
-            font-weight: 300;
-            transition: transform 0.3s ease;
-            color: #0b4f6c;
-        }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out, padding 0.3s ease;
-            background-color: #ffffff;
-        }
-
-        .faq-answer p {
-            padding: 0 20px 20px 20px;
-            color: #6c757d;
-            line-height: 1.6;
-            font-size: 0.95rem;
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 200px;
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg);
-        }
-
-        .image-card {
-            position: relative;
-            width: 100%;
-            height: 180px;
-            border-radius: 4px;
-            overflow: hidden;
-            background-color: #999999; /* สีสำรองกรณีรูปไม่โหลด */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-
-        .image-card img {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* ปรับรูปภาพให้เต็มพื้นที่ */
-            z-index: 1;
-        }
-
-        /* ช่วยเพิ่มความเข้มให้รูป เพื่อให้ข้อความอ่านง่ายขึ้น */
-        .image-card-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.2); 
-            z-index: 2;
-        }
-
-        .image-card-text {
-            position: relative;
-            z-index: 3;
+        footer {
+            background-color: #333;
             color: #ffffff;
-            font-size: 1.8rem;
-            font-weight: 600;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* เงาข้อความช่วยเพิ่มความคมชัด */
             text-align: center;
-            padding: 0 10px;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+         .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 2px 4px 2px 12px;
+            width: 300px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 6px 0;
+            font-size: 0.85rem;
+            background: transparent;
+        }
+
+        .search-btn {
+            background-color: #e62429;
+            color: #ffffff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background-color: #c01e23;
         }
     </style>
 </head>
@@ -361,14 +279,22 @@
                 <span>บริษัท แวนด้า โอเอ จำกัด</span>
             </div>
         </div>
+
+          <!-- เพิ่มช่องค้นหาสินค้าตรงนี้ -->
+        <div class="search-container">
+            <input type="text" placeholder="ค้นหาสินค้า..." class="search-input">
+            <button class="search-btn">ค้นหา</button>
+        </div>
+
+
         <nav>
-            <ul class="product-specs">
-                        <li><a href="https://vandaoa.github.io/Vanda-oa/">หน้าแรก</a></li>
+             <ul>
+                <li><a href="https://vandaoa.github.io/Vanda-oa/">หน้าแรก</a></li>
                         <li><a href="https://vandaoa.github.io/vanda-oa.A12/">สินค้า</a></li>
                         <li><a href="https://vandaoa.github.io/vanda-oa.A9/">FAQ</a></li>
                         <li><a href="https://vandaoa.github.io/vanda-oa.A10/">เกี่ยวกับเรา</a></li>
                         <li><a href="https://vandaoa.github.io/vanda-oa.A11/">ติดต่อ</a></li>
-                    </ul>
+            </ul>
         </nav>
     </header>
     
@@ -378,89 +304,1733 @@
         <p>ซ่อมและจำหน่าย เครื่องปริ้นเตอร์ เครื่องถ่ายเอกสาร พร้อมบริการหลังการขายมืออาชีพ</p>
     </section>
 
+    <!-- Container สินค้า -->
     <main class="container">
-        
-        <div class="faq-container">
-            <h2 class="faq-title">หมวดหมู่สินค้า</h2>
+        <div class="product-grid">
 
-    <main class="container">
-        
-        <!-- เมนูที่ 1 (ครอบด้วยแท็ก <a> เพื่อกดแล้วเปิดไปอีกหน้า) -->
-    <a href="https://vandaoa.github.io/vanda-oa.A3/" style="text-decoration: none; color: inherit;">
-        <div class="image-card">
-        <!-- ใส่ path รูปภาพของคุณที่ src ด้านล่างนี้ -->
-        <img src="Gemini_Generated_Image_wpattdwpattdwpat.jpeg" alt="รูปเมนู 1">
-        <div class="image-card-overlay"></div>
-        <div class="image-card-text">ปริ้นเตอร์รุ่น HP</div>
+            <!-- ยี่ห้อที่ 1: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20200710161132_b.jpg" alt="Epson EcoTank L3250">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">EPSON LQ590 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุดประมาณ 529 ตัวอักษรต่อวินาที</li>
+                        <li>ความละเอียด: 360 × 360 จุดต่อตารางนิ้ว</li>
+                        <li>การเชื่อมต่อ:  พอร์ต Parallel และ USB</li>
+                        <li>พิมพ์งานต่อเนื่อง</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,500</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยี่ห้อที่ 2: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20200710160923_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">EPSON LQ300+II มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 300 ตัวอักษรต่อวินาที</li>
+                        <li>การทำสำเนา: พิมพ์ได้ครั้งละ 4 แผ่น</li>
+                        <li>ความละเอียดในการพิมพ์: 360 × 360 จุดต่อนิ้ว (dpi)</li>
+                        <li>การเชื่อมต่อ: รองรับครบทั้ง USB, Parallel, และ Serial interface</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยี่ห้อที่ 3: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_94351fffcc_b.jpg" alt="Brother DCP-T720DW">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PRINTER EPSON LQ 2090 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 440 ตัวอักษรต่อวินาที  (Auto Duplex)</li>
+                        <li>การทำสำเนา: พิมพ์ได้ครั้งละ 5 แผ่น</li>
+                        <li>ความทนทานหัวพิมพ์: อายุการใช้งานยาวนานถึง 400 ล้านตัวอักษร</li>
+                        <li>พอร์ตการเชื่อมต่อ: รองรับพอร์ต USB และ Parallel (LPT)</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,500</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยี่ห้อที่ 4: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_459b10182b_b.jpg" alt="HP Smart Tank 580">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">EPSON WORKFORCE AL-M400 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ฟังก์ชัน:พิมพ์ 2 หน้าอัตโนมัติ มีระบบพลิกกระดาษพิมพ์หน้า-หลังให้อัตโนมัติ </li>
+                        <li>ความเร็วในการพิมพ์: สูงถึง 45 หน้าต่อนาที (ppm) สำหรับขนาด A4</li>
+                        <li>ความละเอียด: สูงสุด 1,200 x 1,200 dpi ให้ตัวอักษรและลายเส้นที่คมชัดสูง</li>
+                        <li>การเชื่อมต่อ: ใช้สายแลน (LAN) หรือสาย USB 2.0</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,500</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยี่ห้อที่ 5: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20200710162116_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">EPSON LQ310 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงถึง 416 ตัวอักษรต่อวินาที</li>
+                        <li>การทำสำเนา: พิมพ์ได้ครั้งละ 4 แผ่น</li>
+                        <li>ความทนทาน (MTBF): สูงถึง 10,000 ชั่วโมง รองรับงานหนักได้ดีเยี่ยม</li>
+                        <li>การเชื่อมต่อ: พอร์ต USB 2.0 Full-Speed,Parallel,Serial (RS-232C) </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,000</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+          <!-- ยี่ห้อที่ 6: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20200710161624_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">EPSON LQ2190 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 576 ตัวอักษรต่อวินาที หรือ 480 ตัวอักษรต่อวินาที </li>
+                        <li>การทำสำเนา: พิมพ์ได้ครั้งละ 6 แผ่น</li>
+                        <li>ระดับเสียง: ประมาณ 55 เดซิเบล</li>
+                        <li>การเชื่อมต่อ: USB 2.0 และ Bi-directional Parallel Interface</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿4,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+             <!-- ยี่ห้อที่ 6: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_e9c1a320c5_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">EPSON LQ630 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 360 ตัวอักษร/วินาที</li>
+                        <li>การทำสำเนา: พิมพ์ได้ครั้งละ 5 แผ่น</li>
+                        <li>ความทนทานหัวพิมพ์: 400 ล้านครั้ง/เข็ม</li>
+                        <li>การเชื่อมต่อ: USB 2.0 Type B และ Bidirectional Parallel</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยี่ห้อที่ 7: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_f215f05801_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PRINTER EPSON LQ 2090 II (NEW) </h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: ความเร็วสูงสุด 550 ตัวอักษรต่อวินาที</li>
+                        <li>การทำสำเนา: พิมพ์สำเนาได้สูงสุด 7 ชั้น </li>
+                        <li>รองรับการเชื่อมต่อ USB 2.0 และ Parallel</li>
+                        <li>ใช้ตลับผ้าหมึก Ribbon รุ่น S015586</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿7,000</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+          <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">OKI</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_dc624b0d77_b.jpg" alt="Epson EcoTank L3250">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">OKI MICROLINE 1190 PLUS มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 333 ตัวอักษร/วินาที</li>
+                        <li>ความละเอียด: 360 × 360 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ต่อเนื่อง / สำเนาสูงสุด 5 ชุด</li>
+                        <li>การเชื่อมต่อ:Parallel / USB 2.0 / Seria</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 2: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">OKI </span>
+                    <img src="https://tarad-image.obs.ap-southeast-3.myhuaweicloud.com/shop/v/vandaoa/Product/6105337/spd_38df128459_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">OKI MICROLINE 790 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 472 ตัวอักษร/วินาที</li>
+                        <li>ความละเอียด: 360 × 360 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ต่อเนื่อง / สำเนาสูงสุด 5 ชุด</li>
+                        <li>การเชื่อมต่อ: Parallel / USB 2.0</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,800</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 3: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">OKI</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_ec3105037c_b.jpg" alt="Brother DCP-T720DW">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">OKI MB 472 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 33 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ / ถ่ายเอกสาร / สแกน / แฟกซ์ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN / Wi-Fi</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,000</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยี่ห้อที่ 4: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">OKI</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_bb873a3169_b.jpg" alt="HP Smart Tank 580">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">OKI MICROLINE 5790 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็ว: สูงสุด 576 ตัวอักษร/วินาที </li>
+                        <li>ความละเอียด: 360 × 360 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ต่อเนื่อง / สำเนาสูงสุด 5 ชุด</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / Parallel</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+              <!-- ยี่ห้อที่ 4: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">OKI</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_19f4818f37_b.jpg" alt="HP Smart Tank 580">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">OKI MICROLINE 5791 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็ว: สูงสุด 576 ตัวอักษร/วินาที </li>
+                        <li>ความละเอียด: 360 × 360 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ต่อเนื่อง / สำเนาสูงสุด 5 ชุด</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / Parallel</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+          <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_b171a2eaf7_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP SMART TANK 580 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ฟังก์ชัน: พิมพ์ สแกน ถ่ายเอกสาร ในเครื่องเดียว</li>
+                        <li>ความเร็วการพิมพ์: ขาวดำสูงสุด 22 หน้า/นาที, สี 16 หน้า/นาที</li>
+                        <li>ความประหยัด: หมึกคุ้มค่า พิมพ์งานปริมาณมาก ต้นทุนต่อแผ่นต่ำ</li>
+                        <li>การเชื่อมต่อ: รองรับ USB, Wi-Fi และสั่งพิมพ์ผ่านมือถือด้วย HP Smart App ได้ทุกที่</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 2: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_922a1d76b9_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP SMART TANK 585 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ฟังก์ชัน: พิมพ์, สแกน, ถ่ายเอกสาร </li>
+                        <li>ความเร็วในการพิมพ์: 12 หน้า/นาที สำหรับขาวดำ และ 5 หน้า/นาที สำหรับสี</li>
+                        <li>ความละเอียดการพิมพ์: สูงสุด 4800 x 1200 dpi </li>
+                        <li>การเชื่อมต่อ: Hi-Speed USB 2.0, Wi-Fi 802.11b/g/n, Wi-Fi Direct และ Bluetooth Low Energy รองรับการพิมพ์ผ่านมือถือผ่านแอปพลิเคชัน HP Smart และ Apple AirPrint</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 3: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_eed99d6614_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET 1010,1020 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: ขาวดำ 12 หน้าต่อนาที (A4)</li>
+                        <li>ความละเอียด: 600 x 600 จุดต่อนิ้ว (dpi)</li>
+                        <li>ถาดใส่กระดาษ: รองรับได้ 150 แผ่น</li>
+                        <li>การเชื่อมต่อ:  พอร์ต USB 2.0 แบบมีสาย</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,500</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- ยี่ห้อที่ 4: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_2020070994859_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET 5200n (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ชนิดเครื่องพิมพ์: เลเซอร์ขาวดำ รองรับกระดาษขนาดสูงสุด A3 / Tabloid</li>
+                        <li>ความเร็วในการพิมพ์: ขาวดำ A4: 35 แผ่น/นาทีขาวดำ A3: 18.5 แผ่น/นาที</li>
+                        <li>ความละเอียดการพิมพ์: 1200 x 1200 dpi</li>
+                        <li>การเชื่อมต่อ: Hi-Speed USB 2.0, Parallel และช่องต่อ Network (LAN)</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿4,500</div>
+                     
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 5: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20170717142158_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LaserJet pro 600 M603n (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 60 หน้าต่อนาทีสำหรับกระดาษ A4</li>
+                        <li>ความละเอียด: สูงสุด 1200 x 1200 dpi คมชัดทุกงานเอกสาร</li>
+                        <li>รองรับปริมาณงานพิมพ์: เหมาะกับงานหนักระดับ Enterprise </li>
+                        <liการเชื่อมต่อ: รองรับ Hi-Speed USB 2.0 และระบบเครือข่าย Built-in Gigabit Ethernet (HP Jetdirect)</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿4,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+          <!-- ยี่ห้อที่ 6: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20121121111808_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET P4015n (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: ขาวดำ 50 แผ่นต่อนาที (A4) </li>
+                        <li>ความละเอียด: 1200 x 1200 dpi</li>
+                        <li>ปริมาณงานพิมพ์ต่อเดือน: สูงสุด 225,000 แผ่น</li>
+                        <li>การเชื่อมต่อ: Hi-Speed USB 2.0 และ Gigabit Ethernet (LAN)</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,000</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+             <!-- ยี่ห้อที่ 6: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20121121191946_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET P1005 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 14 หน้า/นาที </li>
+                        <li>ความละเอียด: สูงสุด 600 × 600 dpi(คุณภาพเสมือน 1,200 dpi)</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ รองรับพิมพ์สองหน้าแบบ Manual</li>
+                        <li>การเชื่อมต่อ: Hi-Speed USB รองรับมาตรฐาน USB 2.0; ไม่มี Wi-Fi</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+              <!-- ยี่ห้อที่ 6: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20200709101313_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET P1006 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 16 หน้า/นาที </li>
+                        <li>ความละเอียด: สูงสุด 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ รองรับพิมพ์สองหน้าแบบ Manual</li>
+                        <li>การเชื่อมต่อ: Hi-Speed USB 2.0; ไม่มี Wi-Fi</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,400</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+ 
+            <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20131211134635_b.JPG" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET P1606DN (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 25 หน้า/นาที (A4)</li>
+                        <li>ความละเอียด: สูงสุด 600 × 600 dpi (เทียบเท่า 1,200 dpi)</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / พิมพ์ 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / Ethernet 10/100</li>
+                        <li>Wi-Fi: ไม่มีในตัว (ต้องใช้อุปกรณ์เสริม)</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,800</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20121121193426_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET 1505 (มือสอง)</h3>
+                    <ul class="product-specs">
+                       <li>ความเร็วในการพิมพ์: 23 หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi </li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / 2 หน้าแบบ Manual </li>
+                        <li>การเชื่อมต่อ: USB 2.0 </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_5291f78093_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET P1102 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 18 หน้า/นาที </li>
+                        <li>ความละเอียด: 600 × 600 dpi </li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / พิมพ์ 2 หน้าแบบ Manual </li>
+                        <li>การเชื่อมต่อ: USB 2.0 </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ ล่าสุด: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20200710163442_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET P3015 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด:40 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / พิมพ์ 2 หน้า</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN (รุ่น n, dn) </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20140510112717_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET 1536dnf MFP (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 25 หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: : พิมพ์ / ถ่ายเอกสาร / สแกน / แฟกซ์ </li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20200710163747_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET PRO 200 COLOR M251NW (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 14หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์สี / ขาวดำ / 2 หน้าแบบ Manual </li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN / Wi-Fi </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,000</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_2018012693328_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LaserJet Pro M1212nf MFP (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 18หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ / ถ่ายเอกสาร / สแกน / แฟกซ์</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20200710164307_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET PRO 400 M401DN (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 33 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / พิมพ์ 2 หน้าอัตโนมัติ </li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20200826151935_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET ENTERPRISE M605 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 56 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / พิมพ์ 2 หน้า</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN Gigabit </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿5,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20180507113638_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LaserJet Pro 200 color M276n (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 14 หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ / ถ่ายเอกสาร / สแกน / แฟกซ์ </li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿4,800</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20190513104803_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET PRO 400 M401D (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 33 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20190117142125_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP Color LaserJet Enterprise M553 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 37 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์สี / ขาวดำ / 2 หน้าอัตโนมัติ </li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿6,000</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20210126172842_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LaserJet Enterprise M506 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 43 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / 2 หน้าอัตโนมัติ </li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN Gigabit </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿4,000</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_999e274bf6_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP​ LASERJET​ PRO​ 400​ MFP​ M425​DN (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 33 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ / ถ่ายเอกสาร / สแกน / แฟกซ์ </li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 1: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20210329171555_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LaserJet Pro MFP M28A (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 18 หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ / ถ่ายเอกสาร / สแกน </li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,700</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_9a4805872f_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP COLOR LASERJET 150NW (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 18 หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์สี / ขาวดำ / 2 หน้า Manual</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN / Wi-Fi</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ ทำแล้ว: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_c02755c4d4_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET ENTERPRISE M406 (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 38 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน:พิมพ์ขาวดำ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿4,000</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_50dd1d6a74_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP Color Laser Jet Pro M254dw (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 21 หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์สี / ขาวดำ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN / Wi-Fi</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿4,500</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_05dc3218c4_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP COLOR LASERJET PRO M154A (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 16 หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์สี / ขาวดำ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,800</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 8: RICOH -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">HP</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_1cadc213c0_b.jpg" alt="Ricoh M C2000">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">HP LASERJET PRO MFP M428FDW (มือสอง)</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วสูงสุด: 38 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ / ถ่ายเอกสาร / สแกน / แฟกซ์</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN / Wi-Fi</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿5,400</div>
+                    
+                    </div>
+                </div>
+            </div>
+
+          <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">BROTHER</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_179b5283b1_b.jpg" alt="Epson EcoTank L3250">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">BROTHER MFC-L5900DW มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 40 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>การเชื่อมต่อ: พิมพ์ / ถ่ายเอกสาร / สแกน / แฟกซ์ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN / Wi-Fi</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,900</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 2: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">BROTHER</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_3770f1b7de_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">BROTHER HL-L5100DN มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 40 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,500</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 3: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">BROTHER</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_0cf708e6b0_b.jpg" alt="Brother DCP-T720DW">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">BROTHER DCP-L5600DN มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 40 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ / ถ่ายเอกสาร / สแกน / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,000</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยี่ห้อที่ 4: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">BROTHER</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_a3c23bd49e_b.1" alt="HP Smart Tank 580">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">BROTHER HL-L6200DW มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็ว: 50 หน้า/นาที </li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN / Wi-Fi</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                        
+                    </div>
+                </div>
+            </div> 
+
+          <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">FUJITSU</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20130527103733_b.jpg" alt="Epson EcoTank L3250">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Printer fujitsu DL3850+ มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 537 ตัวอักษร/วินาที</li>
+                        <li>ความละเอียด: 360 × 360 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ต่อเนื่อง / สำเนาได้ 5 ชั้น / พิมพ์บาร์โค้ด</li>
+                        <li>การเชื่อมต่อ: Parallel / Serial / USB</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 2: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">FUJITSU</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20150909113153_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">FUJITSU DL7400 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 606 ตัวอักษร/วินาที</li>
+                        <li>ความละเอียด: 360 × 360 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ต่อเนื่อง / สำเนาสูงสุด 8 ชุด</li>
+                        <li>การเชื่อมต่อ: Parallel / USB / Serial / LAN</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿5,500</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 3: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">FUJITSU</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20120918102254_b.jpg" alt="Brother DCP-T720DW">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Printer fujitsu DL3750+ มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: สูงสุด 480 ตัวอักษร/วินาที</li>
+                        <li>ความละเอียด: 360 × 360 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ต่อเนื่อง / สำเนาสูงสุด 5 ชุด</li>
+                        <li>การเชื่อมต่อ: Parallel / USB / Serial / LAN</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยี่ห้อที่ 4: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">FUJITSU</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_404c8baca0_b.jpg" alt="HP Smart Tank 580">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">FUJITSU DL7600 Pro มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็ว: สูงสุด 864 ตัวอักษร/วินาที </li>
+                        <li>ความละเอียด: 360 × 360 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ต่อเนื่อง / สำเนาสูงสุด 8 ชุด</li>
+                        <li>การเชื่อมต่อ: Parallel / USB / Serial / LAN</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿8,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+          <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_3d77ed24cf_b.jpg" alt="Epson EcoTank L3250">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SAMSUNG PRO XPRESS M4030 ND มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 40 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / 2 หน้าอัตโนมัติ / พิมพ์งานปลอดภัย</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 2: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_0fa793c82e_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SAMSUNG SL-M4580FX มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 45 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ / ถ่ายเอกสาร / สแกน / แฟกซ์ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN / Wi-Fi*เป็นอุปกรณ์เสริม</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿4,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 3: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_a0354e2ee6_b.jpg" alt="Brother DCP-T720DW">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SAMSUNG PRO XPRESS-M3820ND มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 38 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยี่ห้อที่ 4: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">SAMSUNG</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_6f84e639af_b.1" alt="HP Smart Tank 580">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SAMSUNG PRO EXPRESS M4020ND มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็ว: 40 หน้า/นาที </li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ / 2 หน้าอัตโนมัติ / พิมพ์ปลอดภัย</li>
+                        <li>การเชื่อมต่อ: USB 2.0 / LAN</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+          <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">CANON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_ce0c5d018f_b.jpg" alt="Epson EcoTank L3250">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">CANON IMAGE CLASS LBP623CDW ปริ้นสี มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 21 หน้า/นาที</li>
+                        <li>ความละเอียด: 1,200 × 1,200 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์สี / ขาวดำ / 2 หน้าอัตโนมัติ</li>
+                        <li>การเชื่อมต่อ: USB / LAN / Wi-Fi</li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,800</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 2: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">CANON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_141d3783b7_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">CANON LBP 6030 มือสอง</h3>
+                    <ul class="product-specs">
+                        <li>ความเร็วในการพิมพ์: 18 หน้า/นาที</li>
+                        <li>ความละเอียด: 600 × 600 dpi</li>
+                        <li>ฟังก์ชัน: พิมพ์ขาวดำ</li>
+                        <li>การเชื่อมต่อ: USB 2.0 </li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,500</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+          <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_d0d3cbda26_b.jpg" alt="Epson EcoTank L3250">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">ROLLER KIT EPSON DS410 DS520 DS560 NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿600</div>
+                       
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ยี่ห้อที่ 2: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20150330154229_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SHEET GUIDE,REAR,ASSY LQ2190 NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿700</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 3: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20150408104447_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SHEET GUIDE,ASSY LQ590 (แท้) NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿300</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 4: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20150416104435_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SHEET GUIDE ASSY LQ630 NEW (แท้)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿150</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 5: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20170330121203_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SHEET GUIDE EPSON LQ-310 (NEW)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿300</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 6: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20210126161616_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SHEET GUIDE EPSON LQ 310 มือ2</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿150</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 7: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_4edf188ca5_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">SHEET GUIDE EPSON LQ 2090II NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿850</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 8: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20150330153004_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PRINT HEAD EPON LQ 2180i (มือสอง)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿800</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 9: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20170320145955_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PRINT HEAD EPSON LQ-300+,300+II (มือสอง)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 10: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20170628134323_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PRINT HEAD EPSON LQ 2090 (มือสอง)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 11: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20170628134928_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PRINT HEAD EPSON LQ 630 (มือสอง)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 12: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20170630151912_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PRINT HEAD EPSON PLQ 20 มือสอง</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,500</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+             <!-- ยี่ห้อที่ 13: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_812bf90ba3_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PRINT HEAD EPSON LQ 2190 มือสอง</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,200</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+             <!-- ยี่ห้อที่ 14: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_c13dd5fe67_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">KNOB EPSON LQ 590 II 2090 II NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿300</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+              <!-- ยี่ห้อที่ 15: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_b5f0c33d01_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">KNOB EPSON LQ 590 NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿100</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+              <!-- ยี่ห้อที่ 16: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_8f8429f217_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">KNOB EPSON LQ 310 NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿250</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 17: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20130805180752_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PAPER EJECT ASSY EPSON LQ 590 NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿350</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 18: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20150408103604_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PAPER EJECT ASSY LQ310 NEW แท้</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿400</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 19: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20150408105123_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PAPER EJECT ASSY LQ2190 NEW (แท้)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿850</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 20: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20210325153100_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PAPER EJECT ASSY EPSON LQ 590ll NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿620</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 21: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_b3858753ab_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">EJECT EPSON LQ 2090 II NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,500</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 22: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20120919173456_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD LQ-300+ มือสอง</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿800</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 23: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20121213162742_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD EPSON LQ2180I มือสอง</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 24: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20130802155605_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD EPSON LQ590,2090 (มือสอง)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,800</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 25: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20120919173038_b.JPG" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD LQ-300+ll มือสอง</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,000</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 26: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20160212150923_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD EPSON LQ-310 (NEW)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,300</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 27: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20161021104707_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD EPSON LQ-2190 (NEW)</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿4,500</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 28: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20210422160047_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD EPSON LQ 590II new</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,800</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+
+              <!-- ยี่ห้อที่ 29: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_20210422161023_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD EPSON LQ 2090II NEW</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿3,500</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+              <!-- ยี่ห้อที่ 30: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_5e98a2b5a9_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD EPSON LQ 590II มือสอง</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿2,500</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+              <!-- ยี่ห้อที่ 31: EPSON -->
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="brand-badge">EPSON</span>
+                    <img src="https://media.tarad.com/v/vandaoa/img-lib/spd_52935e2d69_b.jpg" alt="Canon PIXMA G3730">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">MAIN BOARD EPSON LQ-2190 มือสอง</h3>
+                    <div class="product-footer">
+                        <div class="product-price">฿1,600</div>
+                        
+                    </div>
+                </div>
+            </div>
+
+
+           
         </div>
-    </a>
+    </main>
 
-        <!-- เมนูที่ 2 -->
-    <a href="https://vandaoa.github.io/vanda-oa.A2/" style="text-decoration: none; color: inherit;">
-        <div class="image-card">
-            <!-- ใส่ path รูปภาพของคุณที่ src ด้านล่างนี้ -->
-            <img src="Gemini_Generated_Image_d8auuzd8auuzd8au.jpeg" alt="รูปเมนู 2">
-            <div class="image-card-overlay"></div>
-            <div class="image-card-text">ปริ้นเตอร์รุ่น EPSON</div>
-        </div>
-    </a>
-
-     <a href="https://vandaoa.github.io/vanda-oa.A5/" style="text-decoration: none; color: inherit;">
-        <div class="image-card">
-            <!-- ใส่ path รูปภาพของคุณที่ src ด้านล่างนี้ -->
-            <img src="Gemini_Generated_Image_w7re99w7re99w7re.jpeg" alt="รูปเมนู 2">
-            <div class="image-card-overlay"></div>
-            <div class="image-card-text">ปริ้นเตอร์รุ่น FUJITHSU</div>
-        </div>
-    </a>
-
-     <a href="https://vandaoa.github.io/vanda-oa.A1/" style="text-decoration: none; color: inherit;">
-        <div class="image-card">
-            <!-- ใส่ path รูปภาพของคุณที่ src ด้านล่างนี้ -->
-            <img src="Gemini_Generated_Image_uuiajhuuiajhuuia.jpeg" alt="รูปเมนู 2">
-            <div class="image-card-overlay"></div>
-            <div class="image-card-text">ปริ้นเตอร์รุ่น OKI</div>
-        </div>
-    </a>
-
-     <a href="https://vandaoa.github.io/vanda-oa.A6/" style="text-decoration: none; color: inherit;">
-        <div class="image-card">
-            <!-- ใส่ path รูปภาพของคุณที่ src ด้านล่างนี้ -->
-            <img src="Gemini_Generated_Image_jqbrhejqbrhejqbr.jpeg" alt="รูปเมนู 2">
-            <div class="image-card-overlay"></div>
-            <div class="image-card-text">ปริ้นเตอร์รุ่น SAMSUNG</div>
-        </div>
-    </a>
-        <!-- เมนูที่ 3 -->
-    <a href="https://vandaoa.github.io/vanda-oa.A4/" style="text-decoration: none; color: inherit;">
-        <div class="image-card">
-            <!-- ใส่ path รูปภาพของคุณที่ src ด้านล่างนี้ -->
-            <img src="Gemini_Generated_Image_ocyqekocyqekocyq.jpeg" alt="รูปเมนู 3">
-            <div class="image-card-overlay"></div>
-            <div class="image-card-text">ปริ้นเตอร์รุ่น BROTHER</div>
-        </div>
-    </a>
-
-    <a href="https://vandaoa.github.io/vanda-oa.A7/" style="text-decoration: none; color: inherit;">
-        <div class="image-card">
-            <!-- ใส่ path รูปภาพของคุณที่ src ด้านล่างนี้ -->
-            <img src="Gemini_Generated_Image_cf82nkcf82nkcf82.jpeg" alt="รูปเมนู 3">
-            <div class="image-card-overlay"></div>
-            <div class="image-card-text">ปริ้นเตอร์รุ่น CANON</div>
-        </div>
-    </a>
-
-     </div>
-     </main>
-
-    <!-- 4. ส่วนท้ายเว็บ (Footer / ติดต่อเรา) -->
+    <!-- Footer -->
     <footer>
-        <h3>บริษัท แวนด้า โอเอ จำกัด</h3>
+        <p>บริษัท แวนด้า โอเอ จำกัด </p>
     </footer>
 
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        
+        document.querySelectorAll('.product-card').forEach(card => {
+          card.style.cursor = 'pointer';
+          card.addEventListener('click', () => {
+            window.location.href = 'https://vandaoa.github.io/vanda-oa.A11/'; // ใส่ชื่อไฟล์หรือ URL หน้าติดต่อตรงนี้
+          });
+        });
         const logo = document.querySelector('.logo-container'); // หรือเปลี่ยนเป็นคลาสรูปโลโก้ของคุณ เช่น .logo
         if (logo) {
           logo.style.cursor = 'pointer';
@@ -469,6 +2039,46 @@
           });
         }
       });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ดึง Element ช่องค้นหา ปุ่ม และ การ์ดสินค้า
+            const searchInput = document.querySelector('.search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            // ฟังก์ชันสำหรับกรองสินค้า
+            function filterProducts() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+
+                productCards.forEach(card => {
+                    // ดึงข้อความจากชื่อสินค้า สเปก และราคา
+                    const textContent = card.textContent.toLowerCase();
+
+                    // ถ้ามีคำค้นหาให้แสดง ถ้าไม่มีให้ซ่อน
+                    if (textContent.includes(searchTerm)) {
+                        card.style.display = 'flex'; // แสดงสินค้า
+                    } else {
+                        card.style.display = 'none'; // ซ่อนสินค้า
+                    }
+                });
+            }
+
+            // ค้นหาอัตโนมัติขณะพิมพ์
+            if (searchInput) {
+                searchInput.addEventListener('keyup', filterProducts);
+                searchInput.addEventListener('input', filterProducts);
+            }
+
+            // ค้นหาเมื่อคลิกปุ่ม
+            if (searchBtn) {
+                searchBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    filterProducts();
+                });
+            }
+        });
     </script>
 
 </body>
